@@ -1,7 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <chrono>
-#include "a_star.hpp" // Include your A* header
+#include "../include/pathfinding/a_star.hpp"
 
 int main()
 {

@@ -1,4 +1,4 @@
-#include "a_star.hpp" // Include your own header
+#include "../include/pathfinding/a_star.hpp"
 #include <queue>
 #include <cmath>
 #include <algorithm>
