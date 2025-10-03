@@ -142,3 +142,7 @@ extern/
 # OS files
 .DS_Store
 Thumbs.db
+
+# hpp
+*.hpp
+*.gch
