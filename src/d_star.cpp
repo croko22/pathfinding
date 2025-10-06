@@ -1,27 +1,8 @@
+#include "../include/pathfinding/d_start.hpp"
 #include <bits/stdc++.h>
 using namespace std;
 
-// -------------------------------
-// Estructuras de datos
-// -------------------------------
-struct Nodo {
-    int x, y;
-    double g, rhs;
-    pair<double, double> key;
 
-    bool operator==(const Nodo& other) const {
-        return x == other.x && y == other.y;
-    }
-};
-
-struct Comparar {
-    bool operator()(const Nodo* a, const Nodo* b) const {
-        if (a->key != b->key) return a->key < b->key;
-        // Desempate para evitar que set considere nodos iguales
-        if (a->x != b->x) return a->x < b->x;
-        return a->y < b->y;
-    }
-};
 
 // -------------------------------
 // Parámetros globales
