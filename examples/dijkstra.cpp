@@ -1,43 +1,49 @@
+#include "../include/pathfinding/dijkstra.hpp" // Cambiado de a_star.hpp a dijkstra.hpp
 #include <iostream>
-#include <vector>
 #include <chrono>
-#include "../include/pathfinding/dijkstra.hpp"
 
 int main()
 {
-    const int N_NODES = 1000000;
-    std::cout << "Construyendo grafo con " << N_NODES << " nodos..." << std::endl;
+    using namespace std;
+    using namespace std::chrono;
 
-    Graph graph(N_NODES);
+    pair<int, int> start = {0, 0};
+    pair<int, int> goal = {19, 19};
+    Grid grid(20, 20, start, goal);
 
-    auto t_start_build = std::chrono::high_resolution_clock::now();
+    // Añadiendo los mismos obstáculos para comparar
+    for (int i = 5; i < 15; i++)
+        grid.addObstacle(i, 10);
+    grid.addObstacle(10, 5);
+    grid.addObstacle(10, 6);
+    grid.addObstacle(10, 7);
 
-    for (int i = 0; i < N_NODES - 1; ++i)
+    // Instanciamos la clase Dijkstra en lugar de AStar
+    Dijkstra dijkstra(&grid);
+
+    auto t1 = high_resolution_clock::now();
+    // Usamos la nueva instancia para encontrar el camino
+    vector<pair<int, int>> path = dijkstra.findPath();
+    auto t2 = high_resolution_clock::now();
+
+    auto duration = duration_cast<microseconds>(t2 - t1).count();
+
+    if (path.empty())
     {
-        graph[i].push_back({i + 1, 1.0});
-        if (i < N_NODES - 10)
-        {
-            graph[i].push_back({i + 10, 10.5});
-        }
+        cout << "No se encontró un camino!" << endl;
+    }
+    else
+    {
+        cout << "Camino encontrado (" << path.size() << " pasos):" << endl;
+        for (const auto &p : path)
+            cout << "(" << p.first << ", " << p.second << ") ";
+        cout << endl;
+
+        // El método para calcular el costo sigue siendo el mismo
+        double cost = dijkstra.calculatePathCost(path);
+        cout << "Costo total del camino: " << cost << endl;
     }
 
-    auto t_end_build = std::chrono::high_resolution_clock::now();
-    std::chrono::duration<double> build_time = t_end_build - t_start_build;
-    std::cout << "Grafo construido en " << build_time.count() << " segundos." << std::endl;
-
-    std::cout << "\nEjecutando el algoritmo de Dijkstra..." << std::endl;
-    std::vector<double> distances;
-
-    auto t_start_dijkstra = std::chrono::high_resolution_clock::now();
-    dijkstra(graph, 0, distances);
-    auto t_end_dijkstra = std::chrono::high_resolution_clock::now();
-
-    std::chrono::duration<double> dijkstra_time = t_end_dijkstra - t_start_dijkstra;
-    std::cout << "Dijkstra finalizado en " << dijkstra_time.count() << " segundos." << std::endl;
-
-    std::cout << "\n--- Resultados de ejemplo ---" << std::endl;
-    std::cout << "Distancia del nodo 0 al 100: " << distances[100] << std::endl;
-    std::cout << "Distancia del nodo 0 al " << N_NODES - 1 << ": " << distances[N_NODES - 1] << std::endl;
-
+    cout << "Tiempo de ejecución: " << duration << " microsegundos" << endl;
     return 0;
 }
