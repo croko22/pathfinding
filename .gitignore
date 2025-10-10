@@ -82,6 +82,7 @@ Thumbs.db
 
 # Object files and archives
 *.o
+*.d
 *.obj
 *.lo
 *.la

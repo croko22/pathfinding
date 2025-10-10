@@ -120,60 +120,60 @@ private:
     }
 };
 
-int main(int argc, char **argv)
-{
+// int main(int argc, char **argv)
+// {
 
-    const int default_nodes = 1000000;
-    int n_nodes = default_nodes;
-    if (argc > 1)
-    {
-        try
-        {
-            n_nodes = std::max(1, std::stoi(argv[1]));
-        }
-        catch (...)
-        {
-            n_nodes = default_nodes;
-        }
-    }
+//     const int default_nodes = 1000000;
+//     int n_nodes = default_nodes;
+//     if (argc > 1)
+//     {
+//         try
+//         {
+//             n_nodes = std::max(1, std::stoi(argv[1]));
+//         }
+//         catch (...)
+//         {
+//             n_nodes = default_nodes;
+//         }
+//     }
 
-    std::cout << "Building graph with " << n_nodes << " nodes...\n";
-    Graph my_graph;
+//     std::cout << "Building graph with " << n_nodes << " nodes...\n";
+//     Graph my_graph;
 
-    auto t0 = std::chrono::high_resolution_clock::now();
+//     auto t0 = std::chrono::high_resolution_clock::now();
 
-    for (int i = 0; i < n_nodes; ++i)
-    {
-        if (i + 1 < n_nodes)
-            my_graph[i] = {{i + 1, 1.0}};
-        else
-            my_graph[i] = {};
-    }
+//     for (int i = 0; i < n_nodes; ++i)
+//     {
+//         if (i + 1 < n_nodes)
+//             my_graph[i] = {{i + 1, 1.0}};
+//         else
+//             my_graph[i] = {};
+//     }
 
-    auto t1 = std::chrono::high_resolution_clock::now();
-    std::chrono::duration<double> build_sec = t1 - t0;
-    std::cout << "Graph built in " << build_sec.count() << " s\n";
+//     auto t1 = std::chrono::high_resolution_clock::now();
+//     std::chrono::duration<double> build_sec = t1 - t0;
+//     std::cout << "Graph built in " << build_sec.count() << " s\n";
 
-    BMSSPSolver solver(my_graph);
+//     BMSSPSolver solver(my_graph);
 
-    int l = 2;
-    VertexSet initial_B;
-    if (n_nodes >= 2)
-    {
-        initial_B.insert(n_nodes - 2);
-        initial_B.insert(n_nodes - 1);
-    }
-    VertexSet initial_S = {0};
+//     int l = 2;
+//     VertexSet initial_B;
+//     if (n_nodes >= 2)
+//     {
+//         initial_B.insert(n_nodes - 2);
+//         initial_B.insert(n_nodes - 1);
+//     }
+//     VertexSet initial_S = {0};
 
-    std::cout << "Running BMSSP (measuring only the BMSSP call)...\n";
-    auto t2 = std::chrono::high_resolution_clock::now();
-    auto [final_B, final_U] = solver.BMSSP(l, initial_B, initial_S);
-    auto t3 = std::chrono::high_resolution_clock::now();
+//     std::cout << "Running BMSSP (measuring only the BMSSP call)...\n";
+//     auto t2 = std::chrono::high_resolution_clock::now();
+//     auto [final_B, final_U] = solver.BMSSP(l, initial_B, initial_S);
+//     auto t3 = std::chrono::high_resolution_clock::now();
 
-    std::chrono::duration<double> bmssp_sec = t3 - t2;
-    std::cout << "BMSSP call finished in " << bmssp_sec.count() << " s\n";
+//     std::chrono::duration<double> bmssp_sec = t3 - t2;
+//     std::cout << "BMSSP call finished in " << bmssp_sec.count() << " s\n";
 
-    std::cout << "Visited vertices (U) size: " << final_U.size() << "\n";
+//     std::cout << "Visited vertices (U) size: " << final_U.size() << "\n";
 
-    return 0;
-}
+//     return 0;
+// }

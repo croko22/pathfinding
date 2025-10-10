@@ -1,51 +1,44 @@
-#include <iostream>
-#include <vector>
-#include <chrono>
 #include "../include/pathfinding/a_star.hpp"
+#include <iostream>
+#include <chrono>
 
 int main()
 {
-    const int GRID_SIZE = 1000;
-    const int N_NODES = GRID_SIZE * GRID_SIZE;
+    using namespace std::chrono;
 
-    std::cout << "Construyendo mapa de " << N_NODES << " nodos (" << GRID_SIZE << "x" << GRID_SIZE << ")..." << std::endl;
+    pair<int, int> start = {0, 0};
+    pair<int, int> goal = {19, 19};
+    Grid grid(20, 20, start, goal);
 
-    auto t_start_build = std::chrono::high_resolution_clock::now();
+    for (int i = 5; i < 15; i++)
+        grid.addObstacle(i, 10);
+    grid.addObstacle(10, 5);
+    grid.addObstacle(10, 6);
+    grid.addObstacle(10, 7);
 
-    std::vector<std::vector<int>> grid(GRID_SIZE, std::vector<int>(GRID_SIZE, 0));
+    AStar astar(&grid);
 
-    int wall_x = GRID_SIZE / 2;
-    for (int y = 100; y < GRID_SIZE - 100; ++y)
-    {
-        grid[y][wall_x] = 1;
-    }
+    auto t1 = high_resolution_clock::now();
+    vector<pair<int, int>> path = astar.findPath();
+    auto t2 = high_resolution_clock::now();
 
-    auto t_end_build = std::chrono::high_resolution_clock::now();
-    std::chrono::duration<double> build_time = t_end_build - t_start_build;
-    std::cout << "Mapa construido en " << build_time.count() << " segundos." << std::endl;
+    auto duration = duration_cast<microseconds>(t2 - t1).count();
 
-    Point start = {0, 0};
-    Point goal = {GRID_SIZE - 1, GRID_SIZE - 1};
-
-    std::cout << "\nEjecutando el algoritmo A*..." << std::endl;
-    auto t_start_astar = std::chrono::high_resolution_clock::now();
-
-    std::vector<Point> path = a_star(grid, start, goal);
-
-    auto t_end_astar = std::chrono::high_resolution_clock::now();
-    std::chrono::duration<double> astar_time = t_end_astar - t_start_astar;
-
-    std::cout << "A* finalizado en " << astar_time.count() << " segundos." << std::endl;
-
-    std::cout << "\n--- Resultados de ejemplo ---" << std::endl;
     if (path.empty())
     {
-        std::cout << "No se encontro un camino." << std::endl;
+        cout << "No path found!" << endl;
     }
     else
     {
-        std::cout << "Se encontro un camino con " << path.size() << " pasos." << std::endl;
+        cout << "Path found (" << path.size() << " steps):" << endl;
+        for (auto [x, y] : path)
+            cout << "(" << x << ", " << y << ") ";
+        cout << endl;
+
+        double cost = astar.calculatePathCost(path);
+        cout << "Total cost: " << cost << endl;
     }
 
+    cout << "Execution time: " << duration << " microseconds" << endl;
     return 0;
 }
