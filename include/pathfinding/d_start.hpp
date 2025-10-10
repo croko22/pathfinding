@@ -160,8 +160,8 @@ public:
 
     void iniciarDStar() {
         cout << "Iniciando D*-Lite...\n";
-        cout << "Inicio: (" << grid.start.first << "," << grid.start.second << ")\n";
-        cout << "Meta: (" << grid.goal.first << "," << grid.goal.second << ")\n";
+        //cout << "Inicio: (" << grid.start.first << "," << grid.start.second << ")\n";
+        //cout << "Meta: (" << grid.goal.first << "," << grid.goal.second << ")\n";
         
         inicializar();
         
@@ -171,12 +171,12 @@ public:
             return;
         }
         
-        cout << "Camino encontrado:\n";
-        for (size_t i = 0; i < camino.size(); i++) {
-            cout << "(" << camino[i].first << "," << camino[i].second << ")";
-            if (i < camino.size() - 1) cout << " -> ";
-        }
-        cout << "\n";
+        //cout << "Camino encontrado:\n";
+        //for (size_t i = 0; i < camino.size(); i++) {
+        //    cout << "(" << camino[i].first << "," << camino[i].second << ")";
+        //    if (i < camino.size() - 1) cout << " -> ";
+        //}
+        //cout << "\n";
     }
 
     // Método para simular navegación con obstáculos dinámicos

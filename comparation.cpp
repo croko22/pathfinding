@@ -20,7 +20,7 @@ int main() {
         std::cout << "Iteración " << i << ": Grid de " << rows << "x" << cols << endl;
         
         Grid grid(rows, cols, {0, 0}, {9, 9});
-        grid.randomize(0.4);
+        grid.randomize(0.2);
 
         double a_time = 0.0;
         double d_time = 0.0;
