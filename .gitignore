@@ -146,3 +146,4 @@ Thumbs.db
 # hpp
 *.hpp
 *.gch
+src/output/*
