@@ -2,29 +2,19 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// -------------------------------
-// Parámetros globales
-// -------------------------------
 const double INF = 1e9;
 int filas = 10, cols = 10;
 pair<int,int> start = {0, 0};
 pair<int,int> goal  = {9, 9};
 double km = 0.0;
 
-// Grid con obstáculos (0 = libre, 1 = obstáculo)
 vector<vector<int>> grid(10, vector<int>(10, 0));
 
-// Mapa de nodos
 map<pair<int,int>, Nodo> nodos;
 
-// Cola de prioridad (usamos set para permitir actualizaciones)
 set<Nodo*, Comparar> U;
 
-// -------------------------------
-// Funciones auxiliares
-// -------------------------------
 double heuristica(pair<int,int> a, pair<int,int> b) {
-    // Distancia de Manhattan
     return abs(a.first - b.first) + abs(a.second - b.second);
 }
 
@@ -110,9 +100,6 @@ void computeShortestPath() {
     }
 }
 
-// -------------------------------
-// Inicialización
-// -------------------------------
 void inicializar() {
     for (int i = 0; i < filas; i++) {
         for (int j = 0; j < cols; j++) {
@@ -128,9 +115,6 @@ void inicializar() {
     computeShortestPath();
 }
 
-// -------------------------------
-// Ejemplo principal
-// -------------------------------
 int main() {
     cout << "Iniciando D*-Lite...\n";
 
