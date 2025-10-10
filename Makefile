@@ -1,5 +1,5 @@
 CXX = g++
-CXX_FLAGS = -Wall -Wextra -std=c++11 -g
+CXX_FLAGS = -Wall -Wextra -std=c++17 -g
 SFML_LIBS = -lsfml-graphics -lsfml-window -lsfml-system
 
 # Directorios
@@ -9,19 +9,20 @@ INCLUDE_DIR = include
 BIN_DIR = bin
 OUTPUT_DIR = output
 
-# Fuentes
-SOURCES = $(wildcard $(SRC_DIR)/*.cpp) $(APP_DIR)/visualizer.cpp
-OBJECTS = $(SOURCES:.cpp=.o)
+# Fuentes para el visualizador (CORREGIDO)
+VISUALIZER_SOURCES = $(APP_DIR)/visualizer.cpp
+VISUALIZER_OBJECTS = $(APP_DIR)/visualizer.o
 TARGET = $(BIN_DIR)/visualizer
 
 # Regla principal
 all: $(TARGET)
 
-$(TARGET): $(OBJECTS)
+$(TARGET): $(VISUALIZER_OBJECTS)
 	@mkdir -p $(BIN_DIR)
-	$(CXX) $(OBJECTS) -o $(TARGET) $(SFML_LIBS)
+	$(CXX) $(VISUALIZER_OBJECTS) -o $(TARGET) $(SFML_LIBS)
 
-%.o: %.cpp
+# Regla específica para visualizer.cpp
+$(APP_DIR)/visualizer.o: $(APP_DIR)/visualizer.cpp
 	$(CXX) $(CXX_FLAGS) -I$(INCLUDE_DIR) -c $< -o $@
 
 # Crear directorio de salida
@@ -39,6 +40,7 @@ run: $(TARGET) copy-font
 
 # Limpiar
 clean:
-	rm -f $(OBJECTS) $(TARGET)
+	rm -f $(VISUALIZER_OBJECTS) $(TARGET)
+	@echo "🧹 Archivos de compilación eliminados"
 
 .PHONY: all run clean copy-font
